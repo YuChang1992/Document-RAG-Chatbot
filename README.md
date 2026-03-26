@@ -1,1 +1,2 @@
-# Document-RAG-Chatbot
+RAG 知識庫助理-網頁版 (Document RAG Chatbot)
+一個具備「記憶功能」的文件問答系統。使用者可以上傳多種格式的文件，系統會自動進行文字切割與向量化處理，建構本地知識庫。結合 Azure OpenAI GPT-4o 模型，使用者能針對文件內容進行提問、總結與分析
