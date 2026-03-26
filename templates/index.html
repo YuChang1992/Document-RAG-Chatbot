@@ -1,0 +1,65 @@
+<!doctype html>
+<head>
+    <title>Hello Azure - Chat Anyfile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loading.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <script type="module">
+        import Vue from "https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.esm.browser.js";
+
+        let app = new Vue({
+            el: "#app",
+            data: {
+                domain: "http://localhost:5000/",
+                loadingSpinnerSeen: false
+            }
+        });
+    </script>
+</head>
+<html>
+   <body>
+     <main v-cloak id="app">
+        <div class="px-4 py-3 my-2 text-center">
+            <img class="d-block mx-auto mb-4" src="{{ url_for('static', filename='images/azure-icon.svg') }}" alt="Azure Logo" width="192" height="192"/>
+            <!-- <img  src="/docs/5.1/assets/brand/bootstrap-logo.svg" alt="" width="72" height="57"> -->
+            <h1 class="display-6 fw-bold text-primary">Chat with your Office data </h1>            
+        </div>
+        <form method="post" action="/keras" enctype = "multipart/form-data">
+            <div class="col-md-6 mx-auto text-center">         
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center my-2">                  
+				  <input type = "file" name="file" accept=".*" class="btn btn-primary btn-lg px-4 gap-3"/>
+				  <label for="file" class="display-6 fw-bold text-primary"/></label>
+				  <br/>
+				</div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+				<div class="d-grid gap-2 d-sm-flex justify-content-sm-center my-2">  
+				  <input type = "submit" @click="loadingSpinnerSeen=true" class="form-label fw-bold fs-3"/>
+                  <input type = "reset"  class="form-label fw-bold fs-3"/>
+                </div>            
+            </div>
+        </form>
+         <div id="loadingSpinner" v-show="loadingSpinnerSeen">
+             <div class="lds">
+                <div class="lds-roller">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+         </div>
+     </main>
+   </body>
+</html>

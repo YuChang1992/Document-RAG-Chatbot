@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image</title>	    
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/loading.css') }}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+    <script type="module">
+        import Vue from "https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.esm.browser.js";
+        let app = new Vue({
+            el: "#app",
+            data: {
+                domain: "http://localhost:5000/",
+                loadingSpinnerSeen: false
+            }
+        });
+    </script>
+</head>
+<body>
+  <main v-cloak id="app">
+        <div class="px-4 py-3 my-2 text-center">            
+            <h1 class="display-6 fw-bold text-primary">Chatting with {{user_file}}</h1>            
+          </div>
+   <form method="post" action="/langchain" >  
+	<div class="col-md-6 mx-auto text-center">		
+		<br/>
+		<textarea id="question" name="question" rows="3" cols="120" placeholder="Input your question here."></textarea>
+		<br/>
+		<input type="checkbox" id="history" name="history" value="history" {{user_checked}}/>
+		<label for="openai">連續對話</label><br>
+	    <input type = "submit" @click="loadingSpinnerSeen=true" class="form-label fw-bold fs-5"/>
+        <input type = "reset"  class="form-label fw-bold fs-5"/>
+ 
+	<br/>
+	<textarea id="complete" name="complete" rows="22" cols="120" >{{ user_ans }}</textarea>
+	</div>   
+	</form>
+	
+	<div class="col-md-6 mx-auto text-center">			
+    <p class="fs-5"></p>
+	<a href="{{ url_for('index') }}" class="btn btn-primary btn-lg px-4 gap-3 text-center">Back home</a>
+	</div>
+
+    <div id="loadingSpinner" v-show="loadingSpinnerSeen">
+             <div class="lds">
+                <div class="lds-roller">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+         </div>
+  </main>
+</body>
+</html>

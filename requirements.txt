@@ -1,0 +1,17 @@
+Flask
+openai
+werkzeug
+pypinyin
+tiktoken
+chardet
+pypdf
+docx2txt
+unstructured
+pandas
+openpyxl
+python-pptx
+langchain
+langchain_community
+langchain_openai
+faiss-cpu
+pypdf
